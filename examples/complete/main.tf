@@ -137,10 +137,12 @@ data "ibm_sm_username_password_secret" "user_pass_no_rotate_secret" {
 
 resource "tls_private_key" "ca_key" {
   algorithm = "RSA"
+  rsa_bits  = 4096
 }
 
 resource "tls_private_key" "key" {
   algorithm = "RSA"
+  rsa_bits  = 4096
 }
 
 resource "tls_self_signed_cert" "ca_cert" {
