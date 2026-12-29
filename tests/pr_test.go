@@ -90,6 +90,7 @@ func TestRunUpgradeExample(t *testing.T) {
 	// t.Parallel()
 
 	options := setupOptions(t, "sm-secret-module-upg", terraformDir)
+	options.TerraformVars["rsa_bits"] = 2048
 	options.IgnoreDestroys = testhelper.Exemptions{
 		List: []string{
 			"module.code_engine_build.terraform_data.install_required_binaries[0]",
