@@ -202,7 +202,7 @@ module "secret_manager_imported_cert_managed_csr" {
   secret_type          = "imported_cert" #checkov:skip=CKV_SECRET_6
   imported_cert_managed_csr = {
     key_type     = "rsa"
-    key_bits     = 2048
+    key_bits     = var.rsa_bits
     common_name  = "example.com"
     organization = ["Example Org"]
     country      = ["US"]
