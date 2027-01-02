@@ -56,3 +56,9 @@ variable "skip_iam_authorization_policy" {
   description = "Whether to skip the creation of the IAM authorization policies required to enable the IAM credentials engine. If set to false, policies will be created that grants the Secrets Manager instance 'Operator' access to the IAM identity service, and 'Groups Service Member Manage' access to the IAM groups service."
   default     = false
 }
+
+variable "rsa_bits" {
+  type        = number
+  description = "Size of the generated RSA keys, in bits"
+  default     = 4096
+}

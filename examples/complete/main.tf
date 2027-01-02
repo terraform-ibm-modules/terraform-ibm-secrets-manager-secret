@@ -137,10 +137,12 @@ data "ibm_sm_username_password_secret" "user_pass_no_rotate_secret" {
 
 resource "tls_private_key" "ca_key" {
   algorithm = "RSA"
+  rsa_bits  = var.rsa_bits
 }
 
 resource "tls_private_key" "key" {
   algorithm = "RSA"
+  rsa_bits  = var.rsa_bits
 }
 
 resource "tls_self_signed_cert" "ca_cert" {
@@ -200,7 +202,7 @@ module "secret_manager_imported_cert_managed_csr" {
   secret_type          = "imported_cert" #checkov:skip=CKV_SECRET_6
   imported_cert_managed_csr = {
     key_type     = "rsa"
-    key_bits     = 2048
+    key_bits     = var.rsa_bits
     common_name  = "example.com"
     organization = ["Example Org"]
     country      = ["US"]
